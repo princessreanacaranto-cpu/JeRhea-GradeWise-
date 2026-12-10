@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScholarGrade Pro — Student Grade & Report Card Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Navigation / Header -->
+    <header class="app-header no-print">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div>
+          <h1>ScholarGrade Pro</h1>
+          <p class="subtitle">Student Grade &amp; Official Report Card Calculator</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="btnSample" class="btn btn-secondary" title="Populate with sample student data">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Load Sample</span>
+        </button>
+        <button type="button" id="btnReset" class="btn btn-secondary" title="Clear all data">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          <span>Reset</span>
+        </button>
+        <button type="button" id="btnTheme" class="btn btn-icon" aria-label="Toggle dark mode" title="Toggle Dark/Light Theme">
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="iconSun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button type="button" id="btnPrint" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print Report Card</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Print-Only Official School Header -->
+    <div class="print-header print-only">
+      <div class="print-school-seal">SG</div>
+      <div class="print-school-info">
+        <p class="print-republic">Department of Education • Academic Assessment Division</p>
+        <h2>OFFICIAL STUDENT PROGRESS REPORT CARD</h2>
+        <p class="print-sub">Form 138-E • Learner's Academic Performance Record</p>
+      </div>
+    </div>
+
+    <!-- Main Dashboard Grid -->
+    <main class="main-grid">
+      <!-- Left Column: Student Info + Grades Table -->
+      <div class="primary-column">
+        <!-- Student Profile Card -->
+        <section class="card student-card" aria-labelledby="student-profile-heading">
+          <div class="card-header">
+            <h2 id="student-profile-heading">Student Information</h2>
+            <span class="save-indicator no-print" id="saveIndicator">Auto-saved</span>
+          </div>
+          <div class="student-form-grid">
+            <div class="form-group">
+              <label for="studentName">Student Full Name</label>
+              <input type="text" id="studentName" placeholder="e.g., Juan Dela Cruz" />
+            </div>
+            <div class="form-group">
+              <label for="studentId">Student ID / LRN</label>
+              <input type="text" id="studentId" placeholder="e.g., 136482090124" />
+            </div>
+            <div class="form-group">
+              <label for="gradeSection">Grade &amp; Section</label>
+              <input type="text" id="gradeSection" placeholder="e.g., Grade 12 - STEM A" />
+            </div>
+            <div class="form-group">
+              <label for="schoolYear">School Year / Term</label>
+              <input type="text" id="schoolYear" placeholder="e.g., 2026–2027" />
+            </div>
+            <div class="form-group full-span">
+              <label for="adviserName">Class Adviser</label>
+              <input type="text" id="adviserName" placeholder="e.g., Prof. Maria Clara Santos" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Grading Mode & Weights Configuration -->
+        <section class="card mode-card no-print" aria-label="Grading System Settings">
+          <div class="mode-top">
+            <div>
+              <h3>Grading Computation Mode</h3>
+              <p class="muted-text">Choose between 3-Term, 4-Quarter, or Weighted Components</p>
+            </div>
+            <div class="segmented-control" role="tablist">
+              <button type="button" class="seg-btn active" data-mode="term" role="tab" aria-selected="true">3-Term (Term 1–3)</button>
+              <button type="button" class="seg-btn" data-mode="quarter" role="tab" aria-selected="false">4-Quarter (Q1–Q4)</button>
+              <button type="button" class="seg-btn" data-mode="weighted" role="tab" aria-selected="false">Weighted Components</button>
+            </div>
+          </div>
+
+          <div id="weightsPanel" class="weights-panel hidden">
+            <div class="weight-inputs">
+              <div class="weight-item">
+                <label for="weightWW">Written Works (%)</label>
+                <input type="number" id="weightWW" min="0" max="100" value="30" />
+              </div>
+              <div class="weight-item">
+                <label for="weightPT">Performance Tasks (%)</label>
+                <input type="number" id="weightPT" min="0" max="100" value="50" />
+              </div>
+              <div class="weight-item">
+                <label for="weightQA">Quarterly Exam (%)</label>
+                <input type="number" id="weightQA" min="0" max="100" value="20" />
+              </div>
+            </div>
+            <div id="weightStatus" class="weight-status valid">Total Weight: 100%</div>
+          </div>
+        </section>
+
+        <!-- Subjects & Grades Card -->
+        <section class="card grades-card" aria-labelledby="subjects-heading">
+          <div class="card-header">
+            <div>
+              <h2 id="subjects-heading">Academic Subjects &amp; Ratings</h2>
+              <p class="muted-text no-print" id="modeSubtitle">Enter Term 1–3 ratings (60–100 scale)</p>
+            </div>
+            <button type="button" id="btnAddSubject" class="btn btn-primary btn-sm no-print">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Add Subject</span>
+            </button>
+          </div>
+
+          <!-- Desktop Table View -->
+          <div class="table-wrapper">
+            <table class="grades-table" id="gradesTable">
+              <thead>
+                <tr id="tableHeaderRow">
+                  <!-- Dynamically populated -->
+                </tr>
+              </thead>
+              <tbody id="gradesTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+              <tfoot>
+                <tr class="summary-row">
+                  <td colspan="1" class="general-avg-label"><strong>GENERAL AVERAGE</strong></td>
+                  <td id="footCol1" class="num-col">—</td>
+                  <td id="footCol2" class="num-col">—</td>
+                  <td id="footCol3" class="num-col">—</td>
+                  <td id="footCol4" class="num-col">—</td>
+                  <td id="footFinalAvg" class="num-col final-cell">—</td>
+                  <td id="footRemark" class="remark-col">—</td>
+                  <td class="no-print"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <!-- Mobile Card List View -->
+          <div class="mobile-subjects-list no-print" id="mobileSubjectsList">
+            <!-- Dynamically populated for small screens -->
+          </div>
+        </section>
+
+        <!-- Print-Only Signature Block -->
+        <section class="print-signatures print-only">
+          <div class="sig-box">
+            <div class="sig-line"></div>
+            <p id="printAdviserSig">Class Adviser</p>
+            <span>Signature over Printed Name</span>
+          </div>
+          <div class="sig-box">
+            <div class="sig-line"></div>
+            <p>School Principal / Registrar</p>
+            <span>Signature over Printed Name</span>
+          </div>
+          <div class="sig-box">
+            <div class="sig-line"></div>
+            <p>Parent / Guardian</p>
+            <span>Acknowledgment Signature</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Live Summary, Honors & Analytics -->
+      <aside class="summary-column">
+        <!-- General Average & Honors Card -->
+        <section class="card hero-summary-card" aria-labelledby="summary-heading">
+          <div class="card-header">
+            <h2 id="summary-heading">Report Card Summary</h2>
+            <span class="badge-pill" id="overallStatusBadge">Pending</span>
+          </div>
+
+          <div class="gpa-display">
+            <div class="gpa-ring">
+              <span class="gpa-number" id="displayGeneralAvg">--</span>
+              <span class="gpa-sub">General Avg</span>
+            </div>
+            <div class="gpa-meta">
+              <div class="exact-avg">Exact Rating: <strong id="displayExactAvg">0.00</strong></div>
+              <div class="honors-banner" id="honorsBanner">
+                <span class="honors-icon">★</span>
+                <span id="honorsText">Enter grades to evaluate honors</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <span class="kpi-label">Subjects</span>
+              <strong class="kpi-value" id="kpiTotal">0</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Passed</span>
+              <strong class="kpi-value text-success" id="kpiPassed">0</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Failed</span>
+              <strong class="kpi-value text-danger" id="kpiFailed">0</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Highest</span>
+              <strong class="kpi-value" id="kpiHighest">—</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Visual Grade Distribution Chart -->
+        <section class="card chart-card no-print" aria-labelledby="chart-heading">
+          <div class="card-header">
+            <h2 id="chart-heading">Performance Analytics</h2>
+          </div>
+
+          <div class="donut-container">
+            <svg class="donut-svg" viewBox="0 0 120 120" aria-label="Grade distribution chart">
+              <circle class="donut-bg" cx="60" cy="60" r="46" />
+              <circle id="segOutstanding" class="donut-seg seg-outstanding" cx="60" cy="60" r="46" stroke-dasharray="0 289" />
+              <circle id="segVerySat" class="donut-seg seg-verysat" cx="60" cy="60" r="46" stroke-dasharray="0 289" />
+              <circle id="segSat" class="donut-seg seg-sat" cx="60" cy="60" r="46" stroke-dasharray="0 289" />
+              <circle id="segFailed" class="donut-seg seg-failed" cx="60" cy="60" r="46" stroke-dasharray="0 289" />
+            </svg>
+            <div class="donut-center">
+              <span id="donutPassRate">0%</span>
+              <small>Pass Rate</small>
+            </div>
+          </div>
+
+          <div class="distribution-bars">
+            <div class="dist-item">
+              <div class="dist-label">
+                <span><i class="dot dot-outstanding"></i>Outstanding (90–100)</span>
+                <strong id="countOutstanding">0</strong>
+              </div>
+              <div class="progress-track"><div id="barOutstanding" class="progress-fill fill-outstanding" style="width: 0%"></div></div>
+            </div>
+            <div class="dist-item">
+              <div class="dist-label">
+                <span><i class="dot dot-verysat"></i>Very Satisfactory (85–89)</span>
+                <strong id="countVerySat">0</strong>
+              </div>
+              <div class="progress-track"><div id="barVerySat" class="progress-fill fill-verysat" style="width: 0%"></div></div>
+            </div>
+            <div class="dist-item">
+              <div class="dist-label">
+                <span><i class="dot dot-sat"></i>Satisfactory / Fair (75–84)</span>
+                <strong id="countSat">0</strong>
+              </div>
+              <div class="progress-track"><div id="barSat" class="progress-fill fill-sat" style="width: 0%"></div></div>
+            </div>
+            <div class="dist-item">
+              <div class="dist-label">
+                <span><i class="dot dot-failed"></i>Did Not Meet (&lt;75)</span>
+                <strong id="countFailed">0</strong>
+              </div>
+              <div class="progress-track"><div id="barFailed" class="progress-fill fill-failed" style="width: 0%"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Grading Scale Legend -->
+        <section class="card legend-card" aria-labelledby="legend-heading">
+          <div class="card-header">
+            <h2 id="legend-heading">Grading &amp; Honors Scale</h2>
+          </div>
+          <ul class="legend-list">
+            <li><span>98 – 100</span><strong>With Highest Honors</strong></li>
+            <li><span>95 – 97</span><strong>With High Honors</strong></li>
+            <li><span>90 – 94</span><strong>With Honors</strong></li>
+            <li><span>75 – 89</span><strong>Passed / Promoted</strong></li>
+            <li><span>Below 75</span><strong class="text-danger">Failed / Retained</strong></li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
