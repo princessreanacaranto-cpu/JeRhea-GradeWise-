@@ -1,0 +1,2 @@
+# JeRhea-GradeWise-
+Grade calculator 
